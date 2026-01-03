@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Downloading Calixo...</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        function redirect() {
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            
+            // --- YOUR LINKS (Fill these in!) ---
+            var pkgName = "com.harsh.cal.main"; // YOUR PACKAGE NAME
+            
+            // Link 1: Oppo App Market (Specific)
+            var oppoLink = "oppomarket://details?id=" + pkgName;
+            
+            // Link 2: Standard Android Market Link (Triggers Indus on Xiaomi/Poco)
+            var marketLink = "market://details?id=" + pkgName;
+            
+            // Link 3: Indus Web Fallback (For everyone else)
+            var indusWebLink = "https://www.indusappstore.com/app/" + pkgName;
+
+            // --- REDIRECT LOGIC ---
+            
+            // 1. Check for Oppo / Realme / OnePlus
+            if (/OPPO|Realme|OnePlus/i.test(userAgent)) {
+                window.location.href = oppoLink;
+                setTimeout(function() { window.location.href = indusWebLink; }, 2000);
+            } 
+            // 2. Check for Xiaomi / Redmi / Poco
+            else if (/Xiaomi|Redmi|Poco/i.test(userAgent)) {
+                // We use "market://" here. On these phones, Indus often captures this link.
+                // If they have both Play Store and Indus, it will ask "Open with which store?"
+                window.location.href = marketLink;
+                setTimeout(function() { window.location.href = indusWebLink; }, 2000);
+            }
+            // 3. Everyone else (Samsung, Pixel, etc.)
+            else {
+                window.location.href = indusWebLink;
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; padding-top: 50px; background-color: #f0f2f5; color: #333; }
+        .card { background: white; max-width: 400px; margin: 0 auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #6200EE; margin-bottom: 10px; }
+        p { margin-bottom: 25px; line-height: 1.5; }
+        .btn { display: block; width: 100%; padding: 15px 0; margin: 10px 0; background: #6200EE; color: white; text-decoration: none; border-radius: 25px; font-weight: bold; transition: background 0.3s; }
+        .btn:hover { background: #3700b3; }
+        .btn-sec { background: #03DAC6; color: #000; }
+        .sub { color: #888; font-size: 12px; margin-top: 20px; }
+    </style>
+</head>
+<body onload="redirect()">
+    
+    <div class="card">
+        <h2>Opening App Store...</h2>
+        <p>We are taking you to the best store for your device.</p>
+        
+        <a href="market://details?id=com.harsh.cal.main" class="btn">Open App Store</a>
+        <a href="https://www.indusappstore.com/app/com.harsh.cal.main" class="btn btn-sec">Download from Indus Web</a>
+        
+        <p class="sub">Calixo - Scientific Calculator</p>
+    </div>
+
+</body>
+</html>
